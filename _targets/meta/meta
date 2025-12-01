@@ -1,3 +1,4 @@
 name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iteration|parent|children|seconds|warnings|error
 file|stem|c44b806f3841f535|09442fac263aded2|2c530c1562a7fbd1|1735323524|data/lipidomics.csv|t20423.5377273312s|s24277b|24277|file|local|vector|||0.004||
-lipidomics|stem|3035d0626c079a04|0adf46d83f39a429|e88672c19d0c6d6c|-1498393010||t20423.5553195969s|s4884b|4884|rds|local|vector|||0.109||
+lipidomics|stem|3035d0626c079a04|0adf46d83f39a429|e88672c19d0c6d6c|-1498393010||t20423.5739333687s|s4884b|4884|rds|local|vector|||0.113||
+quarto_doc|stem|6d4991e31231db14|7d7691b957727962|2a2273ae216a05f4|1582462002|docs/learning.html*docs/learning.qmd|t20423.5739653588s|s21036b|21036|file|local|vector|||2.758||
