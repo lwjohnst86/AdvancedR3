@@ -6,6 +6,8 @@ Encoding: UTF-8
 Imports: 
     dplyr,
     fs,
+    ggplot2,
+    glue,
     here,
     quarto,
     readr,
@@ -18,3 +20,5 @@ Imports:
 Suggests: 
     styler,
     usethis
+Depends: 
+    tidyverse

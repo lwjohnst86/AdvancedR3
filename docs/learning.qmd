@@ -7,6 +7,7 @@ format: html
 ## Header 1
 
 ```{r setup}
+library(tidyverse)
 library(targets)
 tar_config_set(store = here::here("_targets"))
 source(here::here("R/functions.R"))
@@ -14,5 +15,19 @@ lipidomics <- tar_read(lipidomics)
 ```
 
 ```{r}
-# Code chunk
+tar_read(table_descriptive_stats) |>
+  knitr::kable(
+    caption = "The mean and standard deviation of metabolites in the lipidomics dataset."
+  )
+```
+
+```{r}
+ggplot(lipidomics, aes(x = value)) +
+  geom_histogram() +
+  facet_wrap(vars(metabolite), scales = "free") +
+  theme_minimal()
+```
+
+```{r}
+tar_read(plot_distributions)
 ```
