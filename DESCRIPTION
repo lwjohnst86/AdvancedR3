@@ -24,3 +24,5 @@ Suggests:
     usethis
 Depends: 
     tidyverse
+URL: https://github.com/lwjohnst86/AdvancedR3
+BugReports: https://github.com/lwjohnst86/AdvancedR3/issues
