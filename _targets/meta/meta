@@ -1,8 +1,14 @@
 name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iteration|parent|children|seconds|warnings|error
 file|stem|c44b806f3841f535|09442fac263aded2|2c530c1562a7fbd1|1735323524|data/lipidomics.csv|t20423.5377273312s|s24277b|24277|file|local|vector|||0.004||
-lipidomics|stem|3035d0626c079a04|0adf46d83f39a429|e88672c19d0c6d6c|-1498393010||t20423.5739333687s|s4884b|4884|rds|local|vector|||0.113||
-table_descriptive_stats|stem|f0e36e3529e085a8|34e33bc9eaef7fce|e564a51d1133b0bc|1291134815||t20423.5845893456s|s418b|418|rds|local|vector|||0.017||
+fit_model|function|908dcf400574dba6
+preprocess|function|27efdd529f320467
+clean|function|ce06151f5b2133d2
 create_table_descriptive_stats|function|0a4673ffa3291ef5
 create_plot_distributions|function|b411ca55e4bdd968
-plot_distributions|stem|0c1ed77fceb95c9b|01ce942be37808d6|6510b246ba0bae0d|222080706||t20423.5901344434s|s272918b|272918|rds|local|vector|||0.4||
-quarto_doc|stem|32f48a1d3978969c|17ff11b3307356f6|898cd29bb2e5ee0b|1582462002|docs/learning.html*docs/learning.qmd|t20423.5901960066s|s26907b|26907|file|local|vector|||5.278||
+fit_all_models|function|5f78ca033152fae7
+create_model_results|function|5f7642559308fff2
+lipidomics|stem|27843243777b48be|e7a0b51b4c5fd316|8766f2d0e3176a68|-1498393010||t20423.6493209077s|s4137b|4137|rds|local|vector|||0.13||
+model_results|stem|3bd003e757960a87|8dc321a94f7f9089|71328e71132ed669|-1523611067||t20423.6493248733s|s2771b|2771|rds|local|vector|||0.315|glm.fit: fitted probabilities numerically 0 or 1 occurred. glm.fit: algorithm did not converge. glm.fit: fitted probabilities numerically 0 or 1 occurred. glm.fit: algorithm did not converge. glm.fit: fitted probabilities numerically 0 or 1 occurred. glm.fit: fitted probabilities numerically 0 or 1 occurred|
+plot_distributions|stem|62dc312dbd257bc8|01ce942be37808d6|a8d215c87dc7c7e4|222080706||t20423.6493295074s|s270492b|270492|rds|local|vector|||0.273||
+table_descriptive_stats|stem|299871b8ccc70b4d|34e33bc9eaef7fce|699dfe7bebec956f|1291134815||t20423.6493297062s|s416b|416|rds|local|vector|||0.007||
+quarto_doc|stem|066f2dbed1f3ded4|84a9b6a5242fc083|a191fdfce1881ff7|1582462002|docs/learning.html*docs/learning.qmd|t20423.6493949827s|s54836b|54836|file|local|vector|||5.623||

@@ -31,3 +31,8 @@ ggplot(lipidomics, aes(x = value)) +
 ```{r}
 tar_read(plot_distributions)
 ```
+
+```{r}
+tar_read(model_results) |>
+    knitr::kable(caption = "Results from the analysis from all metabolites and models.")
+```

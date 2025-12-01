@@ -30,3 +30,75 @@ create_plot_distributions <- function(data) {
     ggplot2::facet_wrap(ggplot2::vars(metabolite), scales = "free") +
     ggplot2::theme_minimal()
 }
+
+clean <- function(data) {
+  data |>
+    dplyr::group_by(dplyr::pick(-value)) |>
+    dplyr::summarise(value = mean(value), .groups = "keep") |>
+    dplyr::ungroup()
+}
+
+#' Fix data to process it for model fitting.
+#'
+#' @param data The lipidomics data.
+#'
+#' @returns A data frame.
+#'
+preprocess <- function(data) {
+  data |>
+    dplyr::mutate(
+      class = as.factor(class),
+      value = scale(value)
+    )
+}
+
+#' Fit the model to the data and get the results.
+#'
+#' @param data The data to fit.
+#' @param model The formula.
+#'
+#' @returns A data frame of the results.
+#'
+fit_model <- function(data, model) {
+  glm(
+    formula = model,
+    data = data,
+    family = binomial
+  ) |>
+    broom::tidy(exponentiate = TRUE) |>
+    # Converts ("formats") the formula to a string.
+    dplyr::mutate(
+      metabolite = unique(data$metabolite),
+      model = format(model),
+      .before = tidyselect::everything()
+    )
+}
+
+#' Create model results for report.
+#'
+#' @param data The lipidomics data.
+#'
+#' @returns A data frame of model results.
+#'
+create_model_results <- function(data) {
+  data |>
+    dplyr::group_split(metabolite) |>
+    purrr::map(preprocess) |>
+    purrr::map(fit_all_models) |>
+    purrr::list_rbind()
+}
+
+#' Fit all models to a given data frame.
+#'
+#' @param data The data frame to fit the models to.
+#'
+#' @returns A data frame with results from all models.
+#'
+fit_all_models <- function(data) {
+  list(
+    class ~ value,
+    class ~ value + gender + age
+  ) |>
+    purrr::map(\(model) fit_model(data, model = model)) |>
+    purrr::list_rbind()
+}
